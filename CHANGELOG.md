@@ -6,6 +6,22 @@ a regra colar.
 
 ---
 
+## 2026-12-09 — «responde depressa demais»
+
+`chatbot:channel` ganha uma regra de envio: **antes de cada resposta automática, o bot
+mostra «a escrever…»**. A resposta não sai antes de 3 s + 10 ms por carácter (máximo
+4,5 s) desde que a mensagem chegou, com pelo menos 1,5 s de presença. As mensagens da
+equipa, os códigos e os avisos em lote saem logo. A lista «Antes de dares o canal por
+ligado» ganha a pergunta correspondente.
+
+Aprendido numa clínica: a primeira queixa da equipa sobre o assistente no WhatsApp foi
+que respondia em 1–3 s, depressa demais para parecer uma pessoa. Passou a padrão de
+todos os nossos apps. Pelo caminho ficou provado no código da Evolution v2.3.7 que o
+`delay` do `sendText` só espera sem mostrar nada: a presença tem de ir por
+`/chat/sendPresence`.
+
+---
+
 ## 2026-10-06 — o link que chegava por DM
 
 Plugin novo: **`replica`** — construção guiada de um clone de um app, em onze passos,
