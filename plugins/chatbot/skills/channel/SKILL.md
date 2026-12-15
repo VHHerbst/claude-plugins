@@ -52,6 +52,20 @@ Cada canal tem a sua forma, mas há coisas comuns a todos:
   sabe porquê.
 - **Respeita a janela.** Fora das 24h, no Instagram e no WhatsApp oficial, só passa
   template aprovado. Verifica antes de tentar, não descubras pelo erro.
+- **«a escrever…» antes de cada resposta automática.** Um bot que responde em 1 s
+  denuncia-se e parece frio: numa clínica, a primeira queixa da equipa foi «ela
+  responde depressa demais». Antes de cada texto do bot, mostra a presença
+  «composing» e só depois envia. Padrão nos nossos apps: a resposta não sai antes de
+  3 s + 10 ms por carácter (máximo 4,5 s) desde que a mensagem chegou, e há sempre
+  pelo menos 1,5 s de «a escrever…», mesmo quando a IA já gastou esse tempo.
+  Mensagens escritas por pessoas da equipa, códigos de verificação e avisos em lote
+  saem logo. Se a presença falhar, o texto segue: a pausa é cosmética e a resposta
+  não. Na Evolution é `POST /chat/sendPresence/{instância}` com `presence` e `delay`,
+  e o pedido só responde no fim do `delay` (v2.3.7). O `delay` do `sendText` **não
+  serve**: só espera, sem mostrar nada. Se a resposta sai dentro do próprio webhook,
+  a pausa conta para o tempo que o canal espera por ele (a Evolution espera 10 s e
+  repete): a mensagem repetida tem de cair no `external_id`, senão a pessoa recebe a
+  resposta duas vezes.
 
 ## 3. As armadilhas de cada canal
 
@@ -102,6 +116,7 @@ Próximo comando: `/chatbot:engine`.
 3. Mensagem repetida é ignorada pelo `external_id`?
 4. As chaves estão só no servidor, e o nome delas está documentado?
 5. As falhas de envio têm tratamento por tipo, e não um `catch` único?
-6. **Testei com um telemóvel a sério e vi a linha na tabela?**
+6. As respostas do bot mostram «a escrever…» antes de sair, e as da equipa saem logo?
+7. **Testei com um telemóvel a sério e vi a linha na tabela?**
 
-Se a 6 for "não", ainda não está ligado — está por testar.
+Se a 7 for "não", ainda não está ligado — está por testar.
